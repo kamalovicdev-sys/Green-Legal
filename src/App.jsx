@@ -4,7 +4,7 @@ import { Menu, X, Scale, FileText, ShieldCheck, Briefcase, ChevronRight, Chevron
 import { motion, AnimatePresence } from 'framer-motion';
 
 // --- TELEGRAM VA GOOGLE SOZLAMALARI ---
-const BOT_TOKEN = "8014966765:AAFsBpsRbdta0YymF2Vd9UjIZGGB9IKZ-zs";
+const BOT_TOKEN = "8014966765:AAGn-CEL7D3taT5OSOx-EkF494gleJqqwJ8";
 const CHAT_ID = "-1003577717245";
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoUMJGg6enEuzs_HlBi98pXY57_f9FztRcT1oUh-_TimUVIkauBxVIdislmsG0UJ2AAQ/exec";
 
