@@ -99,3 +99,19 @@ test('sozlanmagan server 500 qaytaradi', async () => {
   const res = await post({ type: 'lead', name: 'Ali', phone: '+998901234567' }, { env: { NODE_ENV: 'production' } });
   assert.equal(res.status, 500);
 });
+
+test('env qiymatlaridagi bo\'sh joy va qo\'shtirnoq olib tashlanadi', async () => {
+  const env = { ...ENV, TELEGRAM_BOT_TOKEN: '  "test-token"\n', TELEGRAM_CHAT_ID: " '-100' " };
+  const res = await post({ type: 'lead', name: 'Ali', phone: '+998901234567' }, { env });
+  assert.equal(res.status, 200);
+  const tg = calls.find((c) => c.url.includes('api.telegram.org'));
+  assert.equal(tg.url, 'https://api.telegram.org/bottest-token/sendMessage');
+  assert.equal(tg.body.chat_id, '-100');
+});
+
+test('sozlanmagan server validatsiyadan oldin not_configured qaytaradi (xavfsiz tekshiruv)', async () => {
+  const res = await post({ type: 'lead', name: '1', phone: 'x' }, { env: {} });
+  assert.equal(res.status, 500);
+  assert.equal((await res.json()).error, 'not_configured');
+  assert.equal(calls.length, 0);
+});

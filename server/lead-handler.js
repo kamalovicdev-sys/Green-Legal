@@ -129,7 +129,11 @@ async function sendTelegram(lead, env) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: buildTelegramText(lead), disable_web_page_preview: true }),
   });
-  if (!res.ok) throw new Error(`telegram ${res.status}`);
+  if (!res.ok) {
+    // Telegram sababini log'ga yozamiz (masalan "Unauthorized", "chat not found"). Token log'ga tushmaydi.
+    const data = await res.json().catch(() => ({}));
+    throw new Error(`telegram ${res.status} ${data.description || ''}`.trim());
+  }
 }
 
 async function sendSheet(payload, env) {
@@ -142,7 +146,19 @@ async function sendSheet(payload, env) {
   if (!res.ok) throw new Error(`sheet ${res.status}`);
 }
 
-export async function handleLead(request, { env = {}, ip = '' } = {}) {
+// Netlify UI'ga nusxalanganda qiymat oxirida bo'sh joy yoki qo'shtirnoq qolib ketishi mumkin.
+const ENV_KEYS = ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'GOOGLE_SCRIPT_URL', 'GOOGLE_SCRIPT_SECRET', 'TURNSTILE_SECRET_KEY'];
+
+function cleanEnv(env) {
+  const out = { ...env };
+  for (const key of ENV_KEYS) {
+    if (typeof out[key] === 'string') out[key] = out[key].trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+  }
+  return out;
+}
+
+export async function handleLead(request, { env: rawEnv = {}, ip = '' } = {}) {
+  const env = cleanEnv(rawEnv);
   if (request.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
   if (!originAllowed(request.headers.get('origin'), env)) return json(403, { ok: false, error: 'forbidden' });
 
@@ -176,6 +192,17 @@ export async function handleLead(request, { env = {}, ip = '' } = {}) {
     return json(202, { ok: true });
   }
 
+  // Sozlamalar tekshiruvi eng boshida: sozlanmagan server hech qachon arizani "qabul qilgandek" ko'rinmaydi.
+  const hasTelegram = Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
+  const hasSheet = Boolean(env.GOOGLE_SCRIPT_URL);
+  if (!hasTelegram && !hasSheet) {
+    console.error(
+      'lead handler: TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID yoki GOOGLE_SCRIPT_URL sozlanmagan. ' +
+        "Netlify'da o'zgaruvchilar 'Functions' scope'ida ekanini tekshiring va qayta deploy qiling.",
+    );
+    return json(500, { ok: false, error: 'not_configured' });
+  }
+
   // Honeypot: odam ko'rmaydigan maydon to'ldirilgan bo'lsa — bot. Javob "muvaffaqiyatli" ko'rinadi.
   if (body.website) return json(200, { ok: true, id: makeId() });
 
@@ -202,13 +229,6 @@ export async function handleLead(request, { env = {}, ip = '' } = {}) {
     const time = clean(body.time, 5);
     if (!isBookableDate(date) || !isSlotAvailable(date, time)) return json(400, { ok: false, error: 'invalid_slot' });
     Object.assign(lead, { date, time });
-  }
-
-  const hasTelegram = Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
-  const hasSheet = Boolean(env.GOOGLE_SCRIPT_URL);
-  if (!hasTelegram && !hasSheet) {
-    console.error('lead handler: TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID yoki GOOGLE_SCRIPT_URL sozlanmagan');
-    return json(500, { ok: false, error: 'not_configured' });
   }
 
   // Telegram va Sheet bir-biridan mustaqil: biri ishlamasa ham ariza yo'qolmaydi.
