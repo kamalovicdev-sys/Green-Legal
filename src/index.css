@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* Brend ranglari. #73976A ustidagi oq matn kontrasti 3.3:1 edi (WCAG 4.5:1 talab qiladi),
+   shuning uchun asosiy rang to'qroq: brand (#5b7b52) — 4.8:1, brand-dark (#4a6344) — 6.6:1.
+   brand-light faqat qorong'i fon ustida ishlatiladi. */
+@theme {
+  --color-brand: #5b7b52;
+  --color-brand-dark: #4a6344;
+  --color-brand-light: #8fb386;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

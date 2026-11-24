@@ -1,0 +1,162 @@
+{
+  "team": [
+    {
+      "srcset": [
+        {
+          "src": "/images/team/team-1-400.webp",
+          "w": 400
+        },
+        {
+          "src": "/images/team/team-1-640.webp",
+          "w": 640
+        },
+        {
+          "src": "/images/team/team-1-800.webp",
+          "w": 800
+        }
+      ],
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "srcset": [
+        {
+          "src": "/images/team/team-2-400.webp",
+          "w": 400
+        },
+        {
+          "src": "/images/team/team-2-640.webp",
+          "w": 640
+        },
+        {
+          "src": "/images/team/team-2-800.webp",
+          "w": 800
+        }
+      ],
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "srcset": [
+        {
+          "src": "/images/team/team-3-400.webp",
+          "w": 400
+        },
+        {
+          "src": "/images/team/team-3-640.webp",
+          "w": 640
+        },
+        {
+          "src": "/images/team/team-3-800.webp",
+          "w": 800
+        }
+      ],
+      "width": 800,
+      "height": 1000
+    }
+  ],
+  "advantages": {
+    "srcset": [
+      {
+        "src": "/images/advantages-640.webp",
+        "w": 640
+      },
+      {
+        "src": "/images/advantages-960.webp",
+        "w": 960
+      },
+      {
+        "src": "/images/advantages-1280.webp",
+        "w": 1280
+      }
+    ],
+    "width": 1632,
+    "height": 918
+  },
+  "partners": [
+    {
+      "slug": "oson",
+      "name": "OSON",
+      "src": "/images/partners/oson.webp",
+      "width": 320,
+      "height": 79
+    },
+    {
+      "slug": "oneid",
+      "name": "OneID",
+      "src": "/images/partners/oneid.webp",
+      "width": 320,
+      "height": 155
+    },
+    {
+      "slug": "yangi-choshtepa",
+      "name": "Yangi Choshtepa",
+      "src": "/images/partners/yangi-choshtepa.webp",
+      "width": 320,
+      "height": 92
+    },
+    {
+      "slug": "jdu",
+      "name": "Japan Digital University",
+      "src": "/images/partners/jdu.webp",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "slug": "evos",
+      "name": "EVOS",
+      "src": "/images/partners/evos.webp",
+      "width": 320,
+      "height": 119
+    },
+    {
+      "slug": "humans",
+      "name": "HUMANS",
+      "src": "/images/partners/humans.webp",
+      "width": 320,
+      "height": 147
+    },
+    {
+      "slug": "inson",
+      "name": "INSON",
+      "src": "/images/partners/inson.webp",
+      "width": 320,
+      "height": 75
+    },
+    {
+      "slug": "rozmetov",
+      "name": "Rozmetov",
+      "src": "/images/partners/rozmetov.webp",
+      "width": 305,
+      "height": 192
+    },
+    {
+      "slug": "korzinka",
+      "name": "Korzinka",
+      "src": "/images/partners/korzinka.webp",
+      "width": 320,
+      "height": 73
+    },
+    {
+      "slug": "uzum",
+      "name": "Uzum",
+      "src": "/images/partners/uzum.webp",
+      "width": 320,
+      "height": 91
+    },
+    {
+      "slug": "avtotest",
+      "name": "AVTOTEST",
+      "src": "/images/partners/avtotest.webp",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "slug": "akfa-medline",
+      "name": "Akfa Medline",
+      "src": "/images/partners/akfa-medline.webp",
+      "width": 320,
+      "height": 150
+    }
+  ]
+}

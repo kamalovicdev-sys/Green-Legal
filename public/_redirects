@@ -1,1 +1,3 @@
-#
+# Texnik ishlar (maintenance) rejimi: quyidagi qatordan "#" belgisini olib tashlang va deploy qiling.
+# Barcha sahifalar 503 status bilan texnik ishlar sahifasini ko'rsatadi (/api/lead ishlashda davom etadi).
+# /*  /503.html  503
