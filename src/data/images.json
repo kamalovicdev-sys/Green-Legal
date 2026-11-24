@@ -7,8 +7,12 @@
           "w": 400
         },
         {
-          "src": "/images/team/team-1-640.webp",
-          "w": 640
+          "src": "/images/team/team-1-560.webp",
+          "w": 560
+        },
+        {
+          "src": "/images/team/team-1-720.webp",
+          "w": 720
         },
         {
           "src": "/images/team/team-1-800.webp",
@@ -25,8 +29,12 @@
           "w": 400
         },
         {
-          "src": "/images/team/team-2-640.webp",
-          "w": 640
+          "src": "/images/team/team-2-560.webp",
+          "w": 560
+        },
+        {
+          "src": "/images/team/team-2-720.webp",
+          "w": 720
         },
         {
           "src": "/images/team/team-2-800.webp",
@@ -43,8 +51,12 @@
           "w": 400
         },
         {
-          "src": "/images/team/team-3-640.webp",
-          "w": 640
+          "src": "/images/team/team-3-560.webp",
+          "w": 560
+        },
+        {
+          "src": "/images/team/team-3-720.webp",
+          "w": 720
         },
         {
           "src": "/images/team/team-3-800.webp",
@@ -58,8 +70,12 @@
   "advantages": {
     "srcset": [
       {
-        "src": "/images/advantages-640.webp",
-        "w": 640
+        "src": "/images/advantages-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/advantages-720.webp",
+        "w": 720
       },
       {
         "src": "/images/advantages-960.webp",

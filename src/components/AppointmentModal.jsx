@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { m } from 'framer-motion';
 import { CalendarDays, Clock, X } from 'lucide-react';
 import DatePicker from './DatePicker.jsx';
 import { Consent, Honeypot, NameField, PhoneField } from './FormFields.jsx';
@@ -72,23 +71,17 @@ export default function AppointmentModal({ t, lang, onClose, showToast }) {
     { loading: t.contact.sending, success: t.appointment.success, error: t.contact.error }[status] || t.appointment.btn;
 
   return (
-    <m.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-stone-900/60 p-4 backdrop-blur-sm sm:p-6"
+    <div
+      className="anim-fade fixed inset-0 z-[100] flex items-center justify-center bg-stone-900/60 p-4 backdrop-blur-sm sm:p-6"
       onClick={() => onCloseRef.current()}
     >
-      <m.div
+      <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        initial={{ scale: 0.95, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.95, opacity: 0, y: 20 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="relative w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+        style={{ '--gl-y': '20px', '--gl-s': 0.95 }}
+        className="anim-pop relative w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -207,7 +200,7 @@ export default function AppointmentModal({ t, lang, onClose, showToast }) {
             </form>
           </div>
         </div>
-      </m.div>
-    </m.div>
+      </div>
+    </div>
   );
 }

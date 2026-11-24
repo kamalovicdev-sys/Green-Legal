@@ -25,8 +25,8 @@ const PARTNERS = [
   ['logo12', 'akfa-medline', 'Akfa Medline'],
 ];
 
-const TEAM_WIDTHS = [400, 640, 800];
-const ADV_WIDTHS = [640, 960, 1280];
+const TEAM_WIDTHS = [400, 560, 720, 800];
+const ADV_WIDTHS = [480, 720, 960, 1280];
 
 const rel = (p) => '/' + path.relative(PUBLIC, p).split(path.sep).join('/');
 

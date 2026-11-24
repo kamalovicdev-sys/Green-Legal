@@ -13,8 +13,53 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Paydo bo'lish animatsiyalari (modal, toast, kalendar). --gl-y va --gl-s inline beriladi. */
+@keyframes gl-pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--gl-y, 12px)) scale(var(--gl-s, 1));
+  }
+}
+@keyframes gl-fade {
+  from {
+    opacity: 0;
+  }
+}
+.anim-pop {
+  animation: gl-pop 0.25s ease-out both;
+}
+.anim-fade {
+  animation: gl-fade 0.2s ease-out both;
+}
+
+/* Scroll bo'yicha paydo bo'lish (src/lib/reveal.js). JS bo'lmasa hamma narsa ko'rinadi. */
+[data-reveal] {
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+html.reveal-ready [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop,
+  .anim-fade {
+    animation: none;
+  }
+  [data-reveal] {
+    transition: none;
+  }
+  html.reveal-ready [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
   }
 }

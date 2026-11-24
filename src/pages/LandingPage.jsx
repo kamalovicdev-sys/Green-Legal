@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, m } from 'framer-motion';
 import {
   Briefcase, Calculator, CheckCircle, ChevronDown, ChevronRight, FileText, Mail, Phone, Scale,
   ShieldCheck, UserCheck, Users,
@@ -9,7 +8,7 @@ import Footer from '../components/Footer.jsx';
 import LeadForm from '../components/LeadForm.jsx';
 import FloatingContacts from '../components/FloatingContacts.jsx';
 import Toast, { useToast } from '../components/Toast.jsx';
-import { fadeInUp, reveal, stagger } from '../lib/motion.js';
+import { revealProps, useScrollReveal } from '../lib/reveal.js';
 import { formatPhoneDisplay } from '../../shared/validation.js';
 import { CONTACT } from '../site.js';
 import images from '../data/images.json';
@@ -22,10 +21,10 @@ const srcSet = (list) => list.map((s) => `${s.src} ${s.w}w`).join(', ');
 
 function SectionTitle({ title, desc, className = 'mb-16' }) {
   return (
-    <m.div {...reveal} variants={fadeInUp} className={`text-center ${className}`}>
+    <div data-reveal="" className={`text-center ${className}`}>
       <h2 className="mb-4 text-3xl font-bold text-stone-900">{title}</h2>
       <p className="mx-auto max-w-2xl text-lg text-stone-600">{desc}</p>
-    </m.div>
+    </div>
   );
 }
 
@@ -33,6 +32,7 @@ export default function LandingPage({ t, lang }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const { toast, showToast } = useToast();
+  useScrollReveal();
   const openModal = useCallback(() => setModalOpen(true), []);
   const closeModal = useCallback(() => setModalOpen(false), []);
 
@@ -113,21 +113,19 @@ export default function LandingPage({ t, lang }) {
         <section id="services" className="border-t border-stone-200 bg-stone-50 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle title={t.services.title} desc={t.services.desc} />
-            <m.ul {...reveal} variants={stagger} className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {services.map((s) => (
-                <m.li
-                  key={s.title}
-                  variants={fadeInUp}
-                  className="group rounded-2xl border border-stone-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-xl"
-                >
-                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-stone-100 transition group-hover:bg-brand">
-                    <s.icon className="h-7 w-7 text-brand transition group-hover:text-white" aria-hidden="true" />
+            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {services.map((s, i) => (
+                <li key={s.title} {...revealProps(i % 3)}>
+                  <div className="group h-full rounded-2xl border border-stone-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-xl">
+                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-stone-100 transition group-hover:bg-brand">
+                      <s.icon className="h-7 w-7 text-brand transition group-hover:text-white" aria-hidden="true" />
+                    </div>
+                    <h3 className="mb-3 text-xl font-bold text-stone-900">{s.title}</h3>
+                    <p className="text-sm leading-relaxed text-stone-600">{s.desc}</p>
                   </div>
-                  <h3 className="mb-3 text-xl font-bold text-stone-900">{s.title}</h3>
-                  <p className="text-sm leading-relaxed text-stone-600">{s.desc}</p>
-                </m.li>
+                </li>
               ))}
-            </m.ul>
+            </ul>
           </div>
         </section>
 
@@ -135,29 +133,23 @@ export default function LandingPage({ t, lang }) {
         <section id="advantages" className="overflow-hidden bg-brand py-20 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
-              <m.div {...reveal} variants={fadeInUp}>
+              <div data-reveal="">
                 <h2 className="mb-6 text-3xl font-bold">{t.adv.title}</h2>
                 <p className="mb-8 text-lg text-white">{t.adv.desc}</p>
-                <m.ul {...reveal} variants={stagger} className="space-y-6">
-                  {advantages.map((a) => (
-                    <m.li key={a.title} variants={fadeInUp} className="flex gap-4">
+                <ul className="space-y-6">
+                  {advantages.map((a, i) => (
+                    <li key={a.title} {...revealProps(i + 1)} className="flex gap-4">
                       <CheckCircle className="mt-1 h-6 w-6 flex-shrink-0 text-white" aria-hidden="true" />
                       <div>
                         <h3 className="mb-1 text-xl font-semibold">{a.title}</h3>
                         <p className="text-sm text-white">{a.desc}</p>
                       </div>
-                    </m.li>
+                    </li>
                   ))}
-                </m.ul>
-              </m.div>
+                </ul>
+              </div>
 
-              <m.div
-                className="relative"
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-              >
+              <div className="relative" {...revealProps(1)}>
                 <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl bg-brand-dark opacity-60" />
                 <img
                   src={images.advantages.srcset[1].src}
@@ -170,7 +162,7 @@ export default function LandingPage({ t, lang }) {
                   decoding="async"
                   className="relative z-10 h-auto w-full rounded-2xl object-cover shadow-2xl"
                 />
-              </m.div>
+              </div>
             </div>
           </div>
         </section>
@@ -179,18 +171,18 @@ export default function LandingPage({ t, lang }) {
         <section id="process" className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle title={t.process.title} desc={t.process.desc} />
-            <m.ol {...reveal} variants={stagger} className="relative grid grid-cols-1 gap-8 md:grid-cols-4">
+            <ol className="relative grid grid-cols-1 gap-8 md:grid-cols-4">
               <li aria-hidden="true" className="absolute left-0 top-8 -z-10 hidden h-0.5 w-full bg-stone-200 md:block" />
               {steps.map((s, i) => (
-                <m.li key={s.title} variants={fadeInUp} className="relative bg-white px-4 text-center">
+                <li key={s.title} {...revealProps(i)} className="relative bg-white px-4 text-center">
                   <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand text-2xl font-bold text-white shadow-lg ring-4 ring-white">
                     {i + 1}
                   </div>
                   <h3 className="mb-2 text-xl font-bold text-stone-900">{s.title}</h3>
                   <p className="text-sm text-stone-600">{s.desc}</p>
-                </m.li>
+                </li>
               ))}
-            </m.ol>
+            </ol>
           </div>
         </section>
 
@@ -198,43 +190,43 @@ export default function LandingPage({ t, lang }) {
         <section id="team" className="border-t border-stone-200 bg-stone-50 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle title={t.team.title} desc={t.team.desc} />
-            <m.ul {...reveal} variants={stagger} className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {members.map((p) => (
-                <m.li
-                  key={p.name}
-                  variants={fadeInUp}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-xl"
-                >
-                  <img
-                    src={p.img.srcset[1].src}
-                    srcSet={srcSet(p.img.srcset)}
-                    sizes="(min-width: 1280px) 284px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, calc(100vw - 2rem)"
-                    width={p.img.width}
-                    height={p.img.height}
-                    alt={`${p.name} — ${p.role}, Green&Legal`}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/5] w-full bg-stone-100 object-cover object-center sm:aspect-square md:aspect-[4/5]"
-                  />
-                  <div className="flex-1 p-6">
-                    <h3 className="text-xl font-bold text-stone-900">{p.name}</h3>
-                    <p className="mb-3 font-semibold text-brand">{p.role}</p>
-                    <p className="text-sm text-stone-600">{p.desc}</p>
+            <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {members.map((p, i) => (
+                <li key={p.name} {...revealProps(i)}>
+                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-xl">
+                    <img
+                      src={p.img.srcset[1].src}
+                      srcSet={srcSet(p.img.srcset)}
+                      sizes="(min-width: 1280px) 284px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, calc(100vw - 2rem)"
+                      width={p.img.width}
+                      height={p.img.height}
+                      alt={`${p.name} — ${p.role}, Green&Legal`}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/5] w-full bg-stone-100 object-cover object-center sm:aspect-square md:aspect-[4/5]"
+                    />
+                    <div className="flex-1 p-6">
+                      <h3 className="text-xl font-bold text-stone-900">{p.name}</h3>
+                      <p className="mb-3 font-semibold text-brand">{p.role}</p>
+                      <p className="text-sm text-stone-600">{p.desc}</p>
+                    </div>
                   </div>
-                </m.li>
+                </li>
               ))}
-              <m.li variants={fadeInUp} className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-xl">
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-stone-100 text-stone-600 sm:aspect-square md:aspect-[4/5]">
-                  <Users className="mb-2 h-16 w-16" aria-hidden="true" />
-                  <span className="font-medium">{t.team.t4Badge}</span>
+              <li {...revealProps(3)}>
+                <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-xl">
+                  <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-stone-100 text-stone-600 sm:aspect-square md:aspect-[4/5]">
+                    <Users className="mb-2 h-16 w-16" aria-hidden="true" />
+                    <span className="font-medium">{t.team.t4Badge}</span>
+                  </div>
+                  <div className="flex-1 p-6">
+                    <h3 className="text-xl font-bold text-stone-900">{t.team.t4Title}</h3>
+                    <p className="mb-3 font-semibold text-brand">{t.team.t4Role}</p>
+                    <p className="text-sm text-stone-600">{t.team.t4Desc}</p>
+                  </div>
                 </div>
-                <div className="flex-1 p-6">
-                  <h3 className="text-xl font-bold text-stone-900">{t.team.t4Title}</h3>
-                  <p className="mb-3 font-semibold text-brand">{t.team.t4Role}</p>
-                  <p className="text-sm text-stone-600">{t.team.t4Desc}</p>
-                </div>
-              </m.li>
-            </m.ul>
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -242,25 +234,23 @@ export default function LandingPage({ t, lang }) {
         <section id="partners" className="border-t border-stone-200 bg-white py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle title={t.partners.title} desc={t.partners.desc} className="mb-12" />
-            <m.ul {...reveal} variants={stagger} className="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {images.partners.map((p) => (
-                <m.li
-                  key={p.slug}
-                  variants={fadeInUp}
-                  className="flex h-32 w-full items-center justify-center rounded-lg border border-stone-200 bg-stone-100 p-5 grayscale transition-all duration-300 hover:border-brand/30 hover:bg-white hover:grayscale-0"
-                >
-                  <img
-                    src={p.src}
-                    width={p.width}
-                    height={p.height}
-                    alt={`${p.name} ${t.ui.partnerLogo}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto max-h-full w-auto max-w-full object-contain"
-                  />
-                </m.li>
+            <ul className="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              {images.partners.map((p, i) => (
+                <li key={p.slug} {...revealProps(i % 6)}>
+                  <div className="flex h-32 w-full items-center justify-center rounded-lg border border-stone-200 bg-stone-100 p-5 grayscale transition-all duration-300 hover:border-brand/30 hover:bg-white hover:grayscale-0">
+                    <img
+                      src={p.src}
+                      width={p.width}
+                      height={p.height}
+                      alt={`${p.name} ${t.ui.partnerLogo}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto max-h-full w-auto max-w-full object-contain"
+                    />
+                  </div>
+                </li>
               ))}
-            </m.ul>
+            </ul>
           </div>
         </section>
 
@@ -268,11 +258,11 @@ export default function LandingPage({ t, lang }) {
         <section id="faq" className="border-t border-stone-200 bg-stone-50 py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <SectionTitle title={t.faq.title} desc={t.faq.desc} className="mb-12" />
-            <m.div {...reveal} variants={stagger} className="space-y-4">
+            <div className="space-y-4">
               {t.faq.items.map((item, i) => {
                 const open = openFaq === i;
                 return (
-                  <m.div key={item.q} variants={fadeInUp} className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+                  <div key={item.q} {...revealProps(i)} className="overflow-hidden rounded-xl border border-stone-200 bg-white">
                     <h3>
                       <button
                         type="button"
@@ -300,23 +290,17 @@ export default function LandingPage({ t, lang }) {
                         <p className="border-t border-stone-100 px-6 pb-5 pt-4 leading-relaxed text-stone-600">{item.a}</p>
                       </div>
                     </div>
-                  </m.div>
+                  </div>
                 );
               })}
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* ALOQA */}
         <section id="contact" className="relative border-t border-stone-200 bg-white py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <m.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="overflow-hidden rounded-3xl bg-stone-900 shadow-2xl"
-            >
+            <div data-reveal="" className="overflow-hidden rounded-3xl bg-stone-900 shadow-2xl">
               <div className="flex flex-col lg:flex-row">
                 <div className="flex flex-col justify-center p-10 text-white lg:w-1/2 lg:p-16">
                   <h2 className="mb-6 text-3xl font-bold lg:text-4xl">{t.contact.title}</h2>
@@ -352,20 +336,18 @@ export default function LandingPage({ t, lang }) {
                   <LeadForm t={t} lang={lang} showToast={showToast} />
                 </div>
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>
 
       <Footer t={t} lang={lang} />
 
-      <AnimatePresence>
-        {modalOpen && (
-          <Suspense key="appointment" fallback={null}>
-            <AppointmentModal t={t} lang={lang} onClose={closeModal} showToast={showToast} />
-          </Suspense>
-        )}
-      </AnimatePresence>
+      {modalOpen && (
+        <Suspense fallback={null}>
+          <AppointmentModal t={t} lang={lang} onClose={closeModal} showToast={showToast} />
+        </Suspense>
+      )}
 
       <FloatingContacts t={t} />
     </div>

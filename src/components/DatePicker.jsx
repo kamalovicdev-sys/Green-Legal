@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, m } from 'framer-motion';
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { addDays, BOOKING_WINDOW_DAYS, isBookableDate, tashkentNow } from '../../shared/validation.js';
 
@@ -63,17 +62,13 @@ export default function DatePicker({ id, labelId, value, onChange, t }) {
         <CalendarDays className="h-5 w-5 text-brand" aria-hidden="true" />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <m.div
+      {open && (
+          <div
             ref={popoverRef}
             role="dialog"
             aria-label={t.appointment.dateLabel}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.2 }}
-            className="absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl border border-stone-200 bg-white p-5 shadow-2xl"
+            style={{ '--gl-y': '10px' }}
+            className="anim-pop absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl border border-stone-200 bg-white p-5 shadow-2xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <button
@@ -140,9 +135,8 @@ export default function DatePicker({ id, labelId, value, onChange, t }) {
                 );
               })}
             </div>
-          </m.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }
