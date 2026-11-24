@@ -69,20 +69,25 @@ async function logo() {
     .resize(side, side, { fit: 'contain', background: transparent })
     .png()
     .toBuffer();
-  // Kichik ikonkalarda chetdan ozgina bo'sh joy qolsin
-  const padded = (size, padRatio = 0.08) => {
+  // Ikonkalar (favicon, ilova ikonkasi) oq fonda: och va qorong'i brauzer tablarida bir xil ko'rinadi.
+  // radius — burchak yumaloqligi (ulushda); iOS o'zi yumaloqlaydi, shuning uchun u yerda 0.
+  const tile = async (size, padRatio, radius) => {
     const inner = Math.round(size * (1 - padRatio * 2));
-    return sharp(square)
-      .resize(inner, inner)
-      .extend({ top: (size - inner) >> 1, bottom: size - inner - ((size - inner) >> 1), left: (size - inner) >> 1, right: size - inner - ((size - inner) >> 1), background: transparent });
+    const offset = Math.round((size - inner) / 2);
+    const rx = Math.round(size * radius);
+    const base = Buffer.from(
+      `<svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><rect width="${size}" height="${size}" rx="${rx}" fill="#ffffff"/></svg>`,
+    );
+    const mark = await sharp(square).resize(inner, inner).png().toBuffer();
+    return sharp(base).composite([{ input: mark, left: offset, top: offset }]).png({ compressionLevel: 9 });
   };
+  // Sayt ichidagi logo (header/footer) shaffof qoladi
   await sharp(square).resize(96, 96).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(IMG, 'logo-96.webp'));
-  await padded(32, 0.04).png().toFile(path.join(IMG, 'favicon-32.png'));
-  await padded(192).png().toFile(path.join(PUBLIC, 'icon-192.png'));
-  await padded(512).png({ compressionLevel: 9 }).toFile(path.join(PUBLIC, 'icon-512.png'));
-  // iOS shaffof fonni qora qiladi — shuning uchun oq fon
-  await padded(180, 0.12).flatten({ background: '#ffffff' }).png().toFile(path.join(PUBLIC, 'apple-touch-icon.png'));
-  const icoSource = await padded(48, 0.04).png().toBuffer();
+  await (await tile(32, 0.1, 0.2)).toFile(path.join(IMG, 'favicon-32.png'));
+  await (await tile(192, 0.16, 0.2)).toFile(path.join(PUBLIC, 'icon-192.png'));
+  await (await tile(512, 0.16, 0.2)).toFile(path.join(PUBLIC, 'icon-512.png'));
+  await (await tile(180, 0.16, 0)).flatten({ background: '#ffffff' }).toFile(path.join(PUBLIC, 'apple-touch-icon.png'));
+  const icoSource = await (await tile(256, 0.1, 0.2)).toBuffer();
   await writeIco(icoSource, [16, 32, 48], path.join(PUBLIC, 'favicon.ico'));
   return square;
 }
