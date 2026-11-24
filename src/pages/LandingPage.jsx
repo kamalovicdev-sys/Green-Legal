@@ -83,9 +83,6 @@ export default function LandingPage({ t, lang }) {
         <section className="relative bg-white pb-20 pt-32 lg:pb-32 lg:pt-48">
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-stone-100 px-3 py-1 text-sm font-semibold text-brand-dark">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" /> {t.hero.badge}
-              </p>
               <h1 className="mb-6 text-4xl font-extrabold leading-tight text-stone-900 sm:text-5xl lg:text-6xl">
                 {t.hero.title1} <span className="text-brand">{t.hero.title2}</span>
               </h1>

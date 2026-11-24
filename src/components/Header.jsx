@@ -14,8 +14,8 @@ const SECTIONS = [
 export function BrandLink({ href, dark = false }) {
   return (
     <a href={href} className="flex flex-shrink-0 items-center gap-2">
-      <img src="/images/logo-96.webp" alt="" width="40" height="40" className="h-10 w-10 rounded-md" />
-      <span className={`text-2xl font-bold tracking-tight ${dark ? 'text-white' : 'text-stone-900'}`}>
+      <img src="/images/logo-96.webp" alt="" width="40" height="40" className="h-10 w-10" />
+      <span className={`text-xl font-bold tracking-tight sm:text-2xl ${dark ? 'text-white' : 'text-stone-900'}`}>
         Green <span className={dark ? 'text-brand-light' : 'text-brand'}>& Legal</span>
       </span>
     </a>
@@ -63,8 +63,8 @@ export default function Header({ t, lang, page, onConsult }) {
             {consultButton()}
           </div>
 
-          <div className="flex items-center gap-3 lg:hidden">
-            <LanguageSwitcher lang={lang} page={page} label={t.ui.langSwitcher} />
+          <div className="flex items-center gap-2 lg:hidden">
+            <LanguageSwitcher lang={lang} page={page} label={t.ui.langSwitcher} compact />
             <button
               type="button"
               aria-label={menuOpen ? t.ui.menuClose : t.ui.menuOpen}

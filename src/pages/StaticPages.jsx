@@ -11,7 +11,7 @@ function Shell({ children }) {
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto flex h-20 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
           <a href="/" className="flex items-center gap-2">
-            <img src="/images/logo-96.webp" alt="" width="40" height="40" className="h-10 w-10 rounded-md" />
+            <img src="/images/logo-96.webp" alt="" width="40" height="40" className="h-10 w-10" />
             <span className="text-2xl font-bold tracking-tight text-stone-900">
               Green <span className="text-brand">& Legal</span>
             </span>

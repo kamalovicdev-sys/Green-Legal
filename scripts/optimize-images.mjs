@@ -58,16 +58,33 @@ async function writeIco(input, sizes, out) {
   await fs.writeFile(out, Buffer.concat([header, ...pngs]));
 }
 
+// Logo fon shaffof (asl faylda 84% shaffof). Atrofdagi bo'sh joy kesiladi va kvadratga joylanadi.
 async function logo() {
   const input = path.join(SRC, 'logo.png');
-  const flat = await sharp(input).flatten({ background: '#000000' }).toBuffer();
-  await sharp(flat).resize(96, 96).webp({ quality: 85 }).toFile(path.join(IMG, 'logo-96.webp'));
-  await sharp(flat).resize(32, 32).png().toFile(path.join(IMG, 'favicon-32.png'));
-  await sharp(flat).resize(180, 180).png().toFile(path.join(PUBLIC, 'apple-touch-icon.png'));
-  await sharp(flat).resize(192, 192).png().toFile(path.join(PUBLIC, 'icon-192.png'));
-  await sharp(flat).resize(512, 512).png({ compressionLevel: 9 }).toFile(path.join(PUBLIC, 'icon-512.png'));
-  await writeIco(flat, [16, 32, 48], path.join(PUBLIC, 'favicon.ico'));
-  return flat;
+  const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
+  const trimmed = await sharp(input).trim({ threshold: 1 }).toBuffer();
+  const meta = await sharp(trimmed).metadata();
+  const side = Math.max(meta.width, meta.height);
+  const square = await sharp(trimmed)
+    .resize(side, side, { fit: 'contain', background: transparent })
+    .png()
+    .toBuffer();
+  // Kichik ikonkalarda chetdan ozgina bo'sh joy qolsin
+  const padded = (size, padRatio = 0.08) => {
+    const inner = Math.round(size * (1 - padRatio * 2));
+    return sharp(square)
+      .resize(inner, inner)
+      .extend({ top: (size - inner) >> 1, bottom: size - inner - ((size - inner) >> 1), left: (size - inner) >> 1, right: size - inner - ((size - inner) >> 1), background: transparent });
+  };
+  await sharp(square).resize(96, 96).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(IMG, 'logo-96.webp'));
+  await padded(32, 0.04).png().toFile(path.join(IMG, 'favicon-32.png'));
+  await padded(192).png().toFile(path.join(PUBLIC, 'icon-192.png'));
+  await padded(512).png({ compressionLevel: 9 }).toFile(path.join(PUBLIC, 'icon-512.png'));
+  // iOS shaffof fonni qora qiladi — shuning uchun oq fon
+  await padded(180, 0.12).flatten({ background: '#ffffff' }).png().toFile(path.join(PUBLIC, 'apple-touch-icon.png'));
+  const icoSource = await padded(48, 0.04).png().toBuffer();
+  await writeIco(icoSource, [16, 32, 48], path.join(PUBLIC, 'favicon.ico'));
+  return square;
 }
 
 async function team() {

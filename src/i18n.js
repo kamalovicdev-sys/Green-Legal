@@ -29,7 +29,6 @@ export const translations = {
     },
     nav: { services: "Xizmatlar", adv: "Afzalliklar", process: "Jarayon", team: "Jamoa", faq: "Savollar", btn: "Konsultatsiya" },
     hero: {
-      badge: "B2B | B2G Yuridik Xizmatlar",
       title1: "Biznesingizni huquqiy xavflardan",
       title2: "himoya qiling",
       desc: "Korxonalarni ro'yxatdan o'tkazish, litsenziyalash va sud jarayonlarida to'liq huquqiy yordam. Barcha yuridik masalalarni professionallarga topshirib, xotirjam ishlang.",
@@ -185,7 +184,6 @@ export const translations = {
     },
     nav: { services: "Услуги", adv: "Преимущества", process: "Процесс", team: "Команда", faq: "Вопросы", btn: "Консультация" },
     hero: {
-      badge: "Юридические услуги B2B | B2G",
       title1: "Защитите свой бизнес от",
       title2: "правовых рисков",
       desc: "Регистрация предприятий, лицензирование и полная юридическая поддержка в судебных процессах. Доверьте все юридические вопросы профессионалам и работайте спокойно.",
@@ -341,7 +339,6 @@ export const translations = {
     },
     nav: { services: "Services", adv: "Advantages", process: "Process", team: "Team", faq: "FAQ", btn: "Consultation" },
     hero: {
-      badge: "B2B | B2G Legal Services",
       title1: "Protect your business from",
       title2: "legal risks",
       desc: "Company registration, licensing, and full legal support in litigation. Entrust all legal matters to professionals and work with peace of mind.",
