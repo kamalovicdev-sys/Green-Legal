@@ -1,21 +1,22 @@
-# Security Policy
+# Xavfsizlik siyosati
 
-## Supported Versions
+## Qo'llab-quvvatlanadigan versiya
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Faqat `main` branch'idagi va greenlegal.uz'da ishlayotgan joriy versiya yangilanadi.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Zaiflik haqida xabar berish
 
-## Reporting a Vulnerability
+Zaiflik topsangiz, uni ochiq issue sifatida e'lon qilmang. Iltimos, **info@greenlegal.uz** manziliga yozing va quyidagilarni qo'shing:
 
-Use this section to tell people how to report a vulnerability.
+- zaiflik tavsifi va u qaysi sahifa yoki endpoint'ga tegishli ekani;
+- qayta hosil qilish qadamlari;
+- mumkin bo'lgan ta'sir.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+3 ish kuni ichida javob beramiz va tuzatish rejasini bildiramiz.
+
+## Loyihadagi qoidalar
+
+- Maxfiy kalitlar (Telegram tokeni, Google Script kaliti, Turnstile secret) faqat Netlify environment variables'da saqlanadi. Ular kodga, `VITE_` o'zgaruvchilariga yoki git'ga yozilmaydi.
+- Kalit tasodifan oshkor bo'lsa, darhol bekor qilinadi (Telegram: @BotFather → Revoke) va yangisi bilan almashtiriladi. Git tarixidan o'chirishning o'zi yetarli emas.
+- Barcha ariza so'rovlari serverda qayta tekshiriladi. Brauzerdagi tekshiruv faqat qulaylik uchun.
+- Xavfsizlik headerlari (CSP, X-Frame-Options va boshqalar) `public/_headers` faylida.

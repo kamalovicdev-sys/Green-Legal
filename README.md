@@ -1,38 +1,75 @@
-# 🌿 Green&Legal - Yuridik Firma Landing Sahifasi
+# 🌿 Green&Legal — yuridik firma sayti
 
-**Green&Legal** — bu yuridik firmalar va advokatlar uchun maxsus ishlab chiqilgan zamonaviy, tezkor va to'liq moslashuvchan (responsive) landing page. Loyiha mijozlarni jalb qilish, xizmatlarni taqdim etish va arizalarni to'g'ridan-to'g'ri Telegram botga yuborish imkoniyatini beradi.
+[greenlegal.uz](https://greenlegal.uz) — biznes uchun yuridik xizmatlar ko'rsatuvchi Green&Legal kompaniyasining landing sayti. Uch tilda ishlaydi (o'zbek, rus, ingliz). Ariza va uchrashuv so'rovlari server orqali Telegram guruhiga va Google Sheet'ga tushadi.
 
- ![alt text](image.png)
+![Bosh sahifa](docs/screenshots/image.png)
 
+## Asosiy imkoniyatlar
 
-## ✨ Asosiy Xususiyatlar
+- **Uch til, alohida URL'lar:** `/` (rus), `/uz/`, `/en/`. Har biri uchun `hreflang`, `canonical`, Open Graph va JSON-LD (`LegalService`, `FAQPage`) bor.
+- **Prerender:** build vaqtida har bir sahifa to'liq HTML'ga aylantiriladi, keyin React uni "jonlantiradi". Qidiruv tizimlari va ijtimoiy tarmoqlar JS'siz ham matnni ko'radi.
+- **Xavfsiz arizalar:** Telegram tokeni brauzerda yo'q. Formalar `/api/lead` Netlify Function'ga yuboriladi. U ma'lumotni tekshiradi, spamni to'xtatadi (honeypot, Cloudflare Turnstile, rate-limit) va arizani Telegram hamda Google Sheet'ga bir-biridan mustaqil yuboradi.
+- **Google Ads uchun tayyor:** konversiyalar faqat haqiqiy harakatda yuboriladi (ariza, uchrashuv, qo'ng'iroq, messenjer). `gclid` va UTM 90 kun saqlanib, har bir arizaga qo'shiladi. Enhanced Conversions qo'llab-quvvatlanadi.
+- **Tezlik:** WebP rasmlar va `srcset`, analitika skriptlari kechiktirib yuklanadi, xarita faqat bosilganda yuklanadi.
+- **Accessibility:** WCAG kontrasti, label'lar, klaviatura bilan boshqarish, modal'da fokus nazorati, `prefers-reduced-motion`.
 
-* **⚡ Zamonaviy Texnologiyalar:** React + Vite orqali juda tez ishlaydi.
-* **🌍 Language** O'zbek va Rus tillarini qo'llab-quvvatlaydi (bir tugma orqali almashish).
-* **📱 To'liq Responsive:** Mobil, planshet va kompyuterlarda ideal ko'rinadi.
-* **📩 Telegram Integratsiyasi:** Saytdagi formadan yuborilgan arizalar darhol sizning Telegram botingizga kelib tushadi. <br><br>
-        ![alt text](image1.png)![Telegram](image3.png)
+## Texnologiyalar
 
-* **🎨 Zamonaviy Dizayn:** Tailwind CSS yordamida Premium uslubidagi dizayn.
-* **✨ Animatsiyalar:** Framer Motion yordamida silliq (smooth) va chiroyli animatsiyalar.
+React 19 + Vite 7, Tailwind CSS 4, Lucide ikonkalari, Netlify (hosting va Functions), Node.js 22.
 
-## 🛠 Texnologiyalar
-
-Loyiha quyidagi texnologiyalar asosida qurilgan:
-
-* [React](https://reactjs.org/) (Vite) - Frontend kutubxonasi.
-* [Tailwind CSS](https://tailwindcss.com/) - Stillar va dizayn uchun.
-* [Framer Motion](https://www.framer.com/motion/) - Animatsiyalar uchun.
-* [Lucide React](https://lucide.dev/) - Zamonaviy ikonka to'plami.
-* Telegram Bot API - Arizalarni qabul qilish uchun. 
-
-## 🚀 O'rnatish va Ishga Tushirish
-
-Loyihani kompyuteringizga yuklab olish va ishga tushirish uchun quyidagi qadamlarni bajaring:
-
-### 1. Repozitoriyani klonlash
-Terminalni oching va quyidagi buyruqni yozing:
+## Lokal ishga tushirish
 
 ```bash
-git clone [https://github.com/kamalovicdev-sys/yuridik-landing.git](https://github.com/kamalovicdev-sys/yuridik-landing.git)
-cd yuridik-landing
+npm ci
+cp .env.example .env.local   # Telegram token va boshqa sozlamalarni yozing
+npm run dev                  # http://localhost:5173 — /api/lead ham lokal ishlaydi
+```
+
+| Buyruq | Vazifasi |
+|---|---|
+| `npm run dev` | Ishlab chiqish serveri |
+| `npm run build` | Production build + prerender (`dist/`) |
+| `npm run preview` | Build natijasini lokal ko'rish (xavfsizlik headerlari bilan) |
+| `npm run lint` | ESLint |
+| `npm test` | Validatsiya va server mantig'i testlari |
+| `npm run images` | `design/originals/` dagi rasmlardan optimallashtirilgan versiyalarni qayta yaratish |
+
+## Sozlamalar (environment variables)
+
+To'liq ro'yxat `.env.example` faylida. Netlify'da: **Site configuration → Environment variables**.
+
+| O'zgaruvchi | Qayerda ishlatiladi | Izoh |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | server | @BotFather tokeni va guruh ID'si |
+| `GOOGLE_SCRIPT_URL`, `GOOGLE_SCRIPT_SECRET` | server | `docs/google-apps-script.gs` ga qarang |
+| `TURNSTILE_SECRET_KEY` / `VITE_TURNSTILE_SITE_KEY` | server / brauzer | Cloudflare Turnstile (ixtiyoriy, tavsiya qilinadi) |
+| `VITE_GADS_LABEL_LEAD`, `..._APPOINTMENT`, `..._CALL`, `..._MESSENGER` | brauzer | Google Ads konversiya label'lari |
+| `ALLOWED_ORIGINS` | server | Qo'shimcha ruxsat etilgan domenlar |
+
+> `VITE_` bilan boshlanadigan qiymatlar brauzer kodiga qo'shiladi, ularga hech qachon maxfiy kalit yozmang.
+
+## Google Ads sozlash
+
+1. Google Ads → **Goals → Conversions** bo'limida 4 ta action yarating: ariza, uchrashuv, qo'ng'iroq, messenjer. Har birining `send_to` qiymatidagi `/` dan keyingi label'ni tegishli `VITE_GADS_LABEL_*` ga yozing.
+2. Muqobil yo'l: GA4 hodisalarini (`generate_lead`, `appointment_request`, `click_to_call`, `click_messenger`) key event qilib, Google Ads'ga import qiling.
+3. Eski "Page view" konversiyasini **Secondary** qiling yoki o'chiring.
+4. Enhanced Conversions for Leads'ni yoqing (telefon raqami gtag tomonidan xeshlanib yuboriladi).
+5. Reklama manzillari tilga mos bo'lsin: o'zbekcha reklama → `https://greenlegal.uz/uz/`.
+
+## Texnik ishlar (maintenance) rejimi
+
+`public/_redirects` faylidagi `/*  /503.html  503` qatoridan `#` ni olib tashlab deploy qiling. Ishlar tugagach, qatorni qayta izohga aylantiring.
+
+## Loyiha tuzilishi
+
+```
+src/            React ilova (sahifalar, komponentlar, i18n, SEO)
+shared/         Brauzer va server uchun umumiy validatsiya
+server/         /api/lead mantig'i
+netlify/        Netlify Function
+scripts/        prerender va rasm optimallashtirish
+public/         Statik fayllar, _headers (CSP), _redirects
+design/originals/  Asl rasmlar (saytga chiqmaydi)
+docs/           Apps Script namunasi va skrinshotlar
+tests/          node:test testlari
+```

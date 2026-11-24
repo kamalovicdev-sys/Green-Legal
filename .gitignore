@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build va lokal fayllar
+dist-ssr
+.netlify
+.env
+
+# graphify natijalari
+graphify-out/
