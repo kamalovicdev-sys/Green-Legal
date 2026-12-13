@@ -1,9 +1,10 @@
-// Google Analytics 4, Google Ads va Yandex Metrika.
+// Google Analytics 4, Google Ads, Yandex Metrika va Vercel Web Analytics.
 // - gtag.js faqat BIR marta yuklanadi va ikkala ID (GA4 + Ads) shu orqali sozlanadi.
 // - "Page view" konversiyasi YO'Q: konversiya faqat haqiqiy harakatda yuboriladi.
 // - Uchinchi tomon skriptlari birinchi harakatda (scroll, bosish) yoki sahifa yuklangandan
 //   3.5 soniya o'tib yuklanadi — sahifa tezligiga ta'sir qilmasligi uchun.
 //   Bungacha yuborilgan hodisalar dataLayer navbatida kutib turadi va yo'qolmaydi.
+import { inject as injectVercelAnalytics } from '@vercel/analytics';
 import { readJSON, writeJSON } from './storage.js';
 import { readAttribution } from './attribution.js';
 
@@ -96,6 +97,9 @@ function trackContactClicks() {
 export function initAnalytics() {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
+  // Vercel Web Analytics: skript o'z domenimizdan (/_vercel/insights/script.js) yuklanadi,
+  // shuning uchun CSP'ga o'zgartirish kerak emas. Lokal ishlab chiqishda faqat konsolga yozadi.
+  injectVercelAnalytics({ mode: import.meta.env.DEV ? 'development' : 'production' });
   window.gtag = window.gtag || gtag;
   gtag('js', new Date());
   gtag('config', GA4_ID);
