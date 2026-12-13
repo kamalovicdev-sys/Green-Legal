@@ -115,3 +115,13 @@ test('sozlanmagan server validatsiyadan oldin not_configured qaytaradi (xavfsiz 
   assert.equal((await res.json()).error, 'not_configured');
   assert.equal(calls.length, 0);
 });
+
+test('Vercel preview manzillaridan kelgan so\'rov qabul qilinadi, begona vercel.app rad etiladi', async () => {
+  const env = { ...ENV, VERCEL_URL: 'green-legal-abc123.vercel.app', VERCEL_BRANCH_URL: 'green-legal-git-dev.vercel.app' };
+  for (const origin of ['https://green-legal-abc123.vercel.app', 'https://green-legal-git-dev.vercel.app']) {
+    const res = await post({ type: 'lead', name: 'Ali', phone: '+998901234567' }, { origin, env });
+    assert.equal(res.status, 200, origin);
+  }
+  const res = await post({ type: 'lead', name: 'Ali', phone: '+998901234567' }, { origin: 'https://evil.vercel.app', env });
+  assert.equal(res.status, 403);
+});

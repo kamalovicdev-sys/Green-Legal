@@ -1,7 +1,7 @@
 // Google Sheets uchun Apps Script namunasi (Extensions → Apps Script).
 // 1) Project Settings → Script properties: SECRET = <GOOGLE_SCRIPT_SECRET bilan bir xil qiymat>
 // 2) Deploy → New deployment → Web app (Execute as: Me, Access: Anyone) → yangi URL'ni
-//    Netlify'da GOOGLE_SCRIPT_URL ga yozing. Eski (ochiq qolgan) deployment'ni o'chiring.
+//    Vercel'da GOOGLE_SCRIPT_URL ga yozing. Eski (ochiq qolgan) deployment'ni o'chiring.
 function doPost(e) {
   var data = JSON.parse(e.postData.contents || '{}');
   var secret = PropertiesService.getScriptProperties().getProperty('SECRET');

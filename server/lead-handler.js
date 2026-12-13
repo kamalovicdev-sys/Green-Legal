@@ -1,5 +1,5 @@
 // Ariza va uchrashuvlarni qabul qiluvchi server mantig'i.
-// Netlify Function (netlify/functions/lead.mjs) va lokal Vite serveri shu faylni ishlatadi.
+// Vercel Function (api/lead.js) va lokal Vite serveri shu faylni ishlatadi.
 // Telegram tokeni va Google Script manzili faqat shu yerda, environment o'zgaruvchilaridan o'qiladi.
 import {
   formatPhoneDisplay,
@@ -44,7 +44,12 @@ function json(status, body) {
 
 function allowedOrigins(env) {
   const list = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  return new Set([...DEFAULT_ORIGINS, ...list, env.URL, env.DEPLOY_PRIME_URL].filter(Boolean));
+  // Vercel tizim o'zgaruvchilari (https:// siz domen): deployment, branch va production manzillari.
+  // Preview deploy'dagi formalar ham shu sababli ishlaydi.
+  const vercel = [env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL]
+    .filter(Boolean)
+    .map((host) => `https://${host}`);
+  return new Set([...DEFAULT_ORIGINS, ...list, ...vercel]);
 }
 
 function originAllowed(origin, env) {
@@ -146,7 +151,7 @@ async function sendSheet(payload, env) {
   if (!res.ok) throw new Error(`sheet ${res.status}`);
 }
 
-// Netlify UI'ga nusxalanganda qiymat oxirida bo'sh joy yoki qo'shtirnoq qolib ketishi mumkin.
+// Hosting paneliga nusxalanganda qiymat oxirida bo'sh joy yoki qo'shtirnoq qolib ketishi mumkin.
 const ENV_KEYS = ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'GOOGLE_SCRIPT_URL', 'GOOGLE_SCRIPT_SECRET', 'TURNSTILE_SECRET_KEY'];
 
 function cleanEnv(env) {
@@ -198,7 +203,8 @@ export async function handleLead(request, { env: rawEnv = {}, ip = '' } = {}) {
   if (!hasTelegram && !hasSheet) {
     console.error(
       'lead handler: TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID yoki GOOGLE_SCRIPT_URL sozlanmagan. ' +
-        "Netlify'da o'zgaruvchilar 'Functions' scope'ida ekanini tekshiring va qayta deploy qiling.",
+        "Vercel'da Settings → Environment Variables bo'limida qiymatlar kerakli muhit (Production/Preview) " +
+        "uchun qo'shilganini tekshiring va qayta deploy qiling.",
     );
     return json(500, { ok: false, error: 'not_configured' });
   }

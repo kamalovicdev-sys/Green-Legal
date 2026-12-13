@@ -16,7 +16,7 @@ Zaiflik topsangiz, uni ochiq issue sifatida e'lon qilmang. Iltimos, **info@green
 
 ## Loyihadagi qoidalar
 
-- Maxfiy kalitlar (Telegram tokeni, Google Script kaliti, Turnstile secret) faqat Netlify environment variables'da saqlanadi. Ular kodga, `VITE_` o'zgaruvchilariga yoki git'ga yozilmaydi.
+- Maxfiy kalitlar (Telegram tokeni, Google Script kaliti, Turnstile secret) faqat Vercel environment variables'da saqlanadi. Ular kodga, `VITE_` o'zgaruvchilariga yoki git'ga yozilmaydi.
 - Kalit tasodifan oshkor bo'lsa, darhol bekor qilinadi (Telegram: @BotFather → Revoke) va yangisi bilan almashtiriladi. Git tarixidan o'chirishning o'zi yetarli emas.
 - Barcha ariza so'rovlari serverda qayta tekshiriladi. Brauzerdagi tekshiruv faqat qulaylik uchun.
-- Xavfsizlik headerlari (CSP, X-Frame-Options va boshqalar) `public/_headers` faylida.
+- Xavfsizlik headerlari (CSP, X-Frame-Options va boshqalar) `vercel.json` faylida.

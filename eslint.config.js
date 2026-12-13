@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'dist-ssr', 'graphify-out', '.netlify']),
+  globalIgnores(['dist', 'dist-ssr', 'graphify-out', '.vercel']),
   {
     files: ['**/*.{js,jsx,mjs}'],
     extends: [
@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     // Node muhitida ishlaydigan fayllar
-    files: ['server/**', 'netlify/**', 'scripts/**', 'tests/**', 'vite.config.js', 'eslint.config.js'],
+    files: ['server/**', 'api/**', 'scripts/**', 'tests/**', 'vite.config.js', 'eslint.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
   {

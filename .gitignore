@@ -25,7 +25,7 @@ dist-ssr
 
 # Build va lokal fayllar
 dist-ssr
-.netlify
+.vercel
 .env
 
 # graphify natijalari

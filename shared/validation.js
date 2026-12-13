@@ -1,4 +1,4 @@
-// Brauzer va server (Netlify Function) uchun umumiy tekshiruv funksiyalari.
+// Brauzer va server (Vercel Function) uchun umumiy tekshiruv funksiyalari.
 // Bu fayl JSX'siz, toza ESM bo'lishi shart.
 
 export const NAME_MIN = 2;

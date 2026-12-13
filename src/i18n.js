@@ -132,7 +132,7 @@ export const translations = {
           "Formani yuborish orqali siz ushbu siyosatda ko'rsatilgan maqsadlarda shaxsga doir ma'lumotlaringizni qayta ishlashga rozilik bildirasiz. Rozilikni istalgan vaqtda info@greenlegal.uz manziliga yozib qaytarib olishingiz mumkin.",
         ] },
         { h: "Ma'lumotlarni kimga beramiz", p: [
-          "Ma'lumotlaringizni sotmaymiz. Ular faqat xizmat ko'rsatish uchun zarur bo'lgan provayderlarda qayta ishlanadi: Netlify (hosting), Telegram (ichki ish chati), Google (Sheets, Analytics, Ads), Yandex (Metrika), Cloudflare (Turnstile).",
+          "Ma'lumotlaringizni sotmaymiz. Ular faqat xizmat ko'rsatish uchun zarur bo'lgan provayderlarda qayta ishlanadi: Vercel (hosting), Telegram (ichki ish chati), Google (Sheets, Analytics, Ads), Yandex (Metrika), Cloudflare (Turnstile).",
           "Qonunda belgilangan hollarda ma'lumotlar vakolatli davlat organlariga taqdim etilishi mumkin.",
         ] },
         { h: "Cookie fayllar", p: [
@@ -287,7 +287,7 @@ export const translations = {
           "Отправляя форму, вы даете согласие на обработку персональных данных в целях, указанных в этой политике. Вы можете отозвать согласие в любое время, написав на info@greenlegal.uz.",
         ] },
         { h: "Кому мы передаем данные", p: [
-          "Мы не продаем ваши данные. Они обрабатываются только поставщиками, необходимыми для оказания услуг: Netlify (хостинг), Telegram (внутренний рабочий чат), Google (Sheets, Analytics, Ads), Яндекс (Метрика), Cloudflare (Turnstile).",
+          "Мы не продаем ваши данные. Они обрабатываются только поставщиками, необходимыми для оказания услуг: Vercel (хостинг), Telegram (внутренний рабочий чат), Google (Sheets, Analytics, Ads), Яндекс (Метрика), Cloudflare (Turnstile).",
           "В случаях, предусмотренных законом, данные могут быть предоставлены уполномоченным государственным органам.",
         ] },
         { h: "Файлы cookie", p: [
@@ -442,7 +442,7 @@ export const translations = {
           "By submitting a form you consent to the processing of your personal data for the purposes described in this policy. You can withdraw consent at any time by writing to info@greenlegal.uz.",
         ] },
         { h: "Who we share data with", p: [
-          "We do not sell your data. It is processed only by providers needed to deliver our services: Netlify (hosting), Telegram (internal work chat), Google (Sheets, Analytics, Ads), Yandex (Metrica), Cloudflare (Turnstile).",
+          "We do not sell your data. It is processed only by providers needed to deliver our services: Vercel (hosting), Telegram (internal work chat), Google (Sheets, Analytics, Ads), Yandex (Metrica), Cloudflare (Turnstile).",
           "Where required by law, data may be provided to authorized government bodies.",
         ] },
         { h: "Cookies", p: [

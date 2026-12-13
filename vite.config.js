@@ -3,7 +3,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// Lokal ishlab chiqishda (`npm run dev` / `npm run preview`) /api/lead ni Netlify Function
+// Lokal ishlab chiqishda (`npm run dev` / `npm run preview`) /api/lead ni Vercel Function
 // bilan bir xil kod orqali bajaradi. Telegram tokenini .env.local fayliga yozing (git'ga tushmaydi).
 function localApi(env) {
   const middleware = async (req, res) => {
@@ -31,21 +31,15 @@ function localApi(env) {
   };
 }
 
-// `vite preview` da Netlify'dagi kabi xavfsizlik headerlari (public/_headers dagi "/*" bloki)
+// `vite preview` da Vercel'dagi kabi xavfsizlik headerlari (vercel.json dagi "/(.*)" bloki)
 function previewHeaders() {
   return {
     name: 'preview-headers',
     configurePreviewServer(server) {
-      const text = fs.readFileSync(new URL('./public/_headers', import.meta.url), 'utf8');
-      const block = text.split(/\n(?=\S)/).find((b) => b.startsWith('/*'));
-      const headers = (block || '')
-        .split('\n')
-        .slice(1)
-        .map((line) => line.trim())
-        .filter((line) => line && !line.startsWith('#'))
-        .map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]);
+      const config = JSON.parse(fs.readFileSync(new URL('./vercel.json', import.meta.url), 'utf8'));
+      const headers = config.headers?.find((rule) => rule.source === '/(.*)')?.headers || [];
       server.middlewares.use((req, res, next) => {
-        headers.forEach(([key, value]) => res.setHeader(key, value));
+        headers.forEach(({ key, value }) => res.setHeader(key, value));
         next();
       });
     },
